@@ -21,24 +21,24 @@ public class ProyeBasesdeDatos {
     public static void main(String[] args) {
         // TODO code application logic here
         
-        //Datos de prueba temporales para las busquedas
+        //Datos de prueba temporales para las busquedas (desordenados)
         
         Paquete[] listaPrueba = {
-        new Paquete("P001", "Ana Mora", "San Jose", "Cartago", 2.5, 1),
-        new Paquete("P002", "Luis Rojas", "Heredia", "Alajuela", 5.0, 2),
-        new Paquete("P003", "Marta Solis", "Cartago", "Limon", 1.2, 3),
-        new Paquete("P004", "Pedro Vega", "Alajuela", "San Jose", 8.0, 1),
-        new Paquete("P005", "Sofia Leon", "Limon", "Heredia", 3.3, 2),
-        new Paquete("P006", "Carlos Mena", "San Jose", "Heredia", 4.1, 2),
+        new Paquete("P008", "Diego Garro", "Limon", "San Jose", 2.2, 1),
+        new Paquete("P003", "Julian Valverde", "Cartago", "Limon", 1.2, 3),
+        new Paquete("P012", "Juan Santamaria", "Cartago", "Heredia", 3.9, 2),
+        new Paquete("P001", "Ana Picado", "San Jose", "Cartago", 2.5, 1),
+        new Paquete("P015", "Paula Hernandez", "Alajuela", "Cartago", 4.4, 2),
+        new Paquete("P006", "Carlos Mora", "San Jose", "Heredia", 4.1, 2),
+        new Paquete("P010", "Mario Quiros", "Alajuela", "Limon", 1.8, 3),
+        new Paquete("P004", "Pedro Pascal", "Alajuela", "San Jose", 8.0, 1),
+        new Paquete("P014", "Oscar Arias", "Heredia", "San Jose", 2.7, 1),
+        new Paquete("P002", "Luis Pinto", "Heredia", "Alajuela", 5.0, 2),
+        new Paquete("P011", "Rosa Caminos", "San Jose", "Limon", 9.0, 1),
         new Paquete("P007", "Elena Ruiz", "Cartago", "Alajuela", 6.4, 3),
-        new Paquete("P008", "Diego Castro", "Limon", "San Jose", 2.2, 1),
-        new Paquete("P009", "Laura Pineda", "Heredia", "Cartago", 7.5, 2),
-        new Paquete("P010", "Mario Quesada", "Alajuela", "Limon", 1.8, 3),
-        new Paquete("P011", "Rosa Campos", "San Jose", "Limon", 9.0, 1),
-        new Paquete("P012", "Jose Araya", "Cartago", "Heredia", 3.9, 2),
-        new Paquete("P013", "Nadia Brenes", "Limon", "Alajuela", 5.6, 3),
-        new Paquete("P014", "Oscar Vargas", "Heredia", "San Jose", 2.7, 1),
-        new Paquete("P015", "Paula Jimenez", "Alajuela", "Cartago", 4.4, 2)
+        new Paquete("P013", "Nadia Montes", "Limon", "Alajuela", 5.6, 3),
+        new Paquete("P005", "Sofia Gallardo", "Limon", "Heredia", 3.3, 2),
+        new Paquete("P009", "Laura Fernandez", "Puntarenas", "Cartago", 7.5, 2)
         };
         
         //Aca lo demas
