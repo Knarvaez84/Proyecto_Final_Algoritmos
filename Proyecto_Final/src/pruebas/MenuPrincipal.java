@@ -6,6 +6,7 @@ package pruebas;
 
 //Importo los paquetes
 import algoritmos.BusquedaPaquetes;
+import algoritmos.OrdenamientoPaquetes;
 import algoritmos.ComparadorBusquedas;
 import estructuras.ListaPaquetes;
 import modelo.Paquete;
@@ -27,9 +28,9 @@ public class MenuPrincipal {
     private final PilaOperaciones historial = new PilaOperaciones();
     private final ComparadorBusquedas comparador = new ComparadorBusquedas();
 
-    public MenuPrincipal(ListaPaquetes lista, Paquete[] listaPrueba) {   
-    this.lista = lista;
-    this.listaPrueba = listaPrueba;                                  
+    public MenuPrincipal(ListaPaquetes lista, Paquete[] listaPrueba) {
+        this.lista = lista;
+        this.listaPrueba = listaPrueba;
     }
 
     public void mostrarMenu() {
@@ -48,15 +49,15 @@ public class MenuPrincipal {
                     gestionarPaquetes();
                     break;
                 case 2:
-                     gestionarDespacho();
+                    gestionarDespacho();
                     break;
                 case 3:
-                 gestionarHistorial();
+                    gestionarHistorial();
                     break;
                 case 4:
-                 gestionarBusquedas();
+                    gestionarBusquedas();
                     break;
-               
+
                 case 0:
                     System.out.println("¡Gracias por Utilizar el programa!");
                     break;
@@ -128,8 +129,6 @@ public class MenuPrincipal {
         return new Paquete(codigo, cliente, origen, destino, peso, prioridad);
     }
 
-    
-
     private String leerTexto(String mensaje) {
         System.out.print(mensaje);
         return sc.nextLine().trim();
@@ -166,39 +165,44 @@ public class MenuPrincipal {
             }
         }
     }
-    
+
     // ---------- PUNTO 3 Y 4: BUSQUEDA SECUENCIAL Y BINARIA ----------
     // ---------- PUNTO 5 Y 6: COMPARACION Y BINARIA RECURSIVA ----------
     public void gestionarBusquedas() {
         int opcion;
         do {
-            System.out.println("\n--- Busqueda de paquetes (" + lista.getTamanio() + " registrados) ---");
+            System.out.println("\n--- Ordenamiento y busqueda (" + listaPrueba.length + " paquetes de prueba) ---");
             System.out.println("1. Busqueda secuencial por codigo");
+            System.out.println("2. Busqueda binaria por codigo (requiere arreglo ordenado)");
+            System.out.println("3. Ordenar arreglo con metodo de Insercion");
+            System.out.println("4. Ordenar arreglo con metodo de Shell sort");
             System.out.println("2. Busqueda binaria por codigo");
             System.out.println("3. Comparar busquedas (secuencial, binaria y recursiva)");
             System.out.println("0. Volver");
             opcion = leerEntero("Digite el numero de la accion a realizar: ");
- 
+
             switch (opcion) {
                 case 1:
-                    Paquete[] datos = listaPrueba;
-                    int indice = BusquedaPaquetes.buscarSecuencial(datos, leerTexto("Código a buscar: "));
-                    mostrarResultado(datos, indice);
+                    mostrarResultado(BusquedaPaquetes.buscarSecuencial(listaPrueba, leerTexto("Digite el Código a buscar: ")));
                     break;
                 case 2:
-                    Paquete[] datosBin = listaPrueba;
-                    // Cuando este el codigo ordenamiento aca añadire ordeeré los datos
-                    System.out.print("Arreglo Ordenado: ");
-                    mostrarCodigos(datosBin);
-                    if (BusquedaPaquetes.estaOrdenado(datosBin)) {
-                        System.out.println("El arreglo esta ordenado: se puede usar busqueda binaria.");
-                        int indiceBin = BusquedaPaquetes.buscarBinaria(datosBin, leerTexto("Código a buscar: "));
-                        mostrarResultado(datosBin, indiceBin);
+                    mostrarCodigos();
+                    if (BusquedaPaquetes.estaOrdenado(listaPrueba)) {
+                        System.out.println("Verificado: el arreglo esta ordenado.");
+                        mostrarResultado(BusquedaPaquetes.buscarBinaria(listaPrueba, leerTexto("Digite el Código a buscar: ")));
                     } else {
-                        System.out.println("El arreglo NO esta ordenado: la busqueda binaria requiere datos ordenados.");
+                        System.out.println("El arreglo NO esta ordenado: ordenelo primero (opcion 3 o 4).");
                     }
                     break;
                 case 3:
+                    mostrarCodigos();
+                    System.out.println("Comparaciones del ordenamiento: " + OrdenamientoPaquetes.insercion(listaPrueba));
+                    mostrarCodigos();
+                    break;
+                case 4:
+                    mostrarCodigos();
+                    System.out.println("Comparaciones del ordenamiento: " + OrdenamientoPaquetes.shellSort(listaPrueba));
+                    mostrarCodigos();
                     comparador.comparar(listaPrueba, leerTexto("Código a comparar: "));
                     break;
                 case 0:
@@ -208,24 +212,21 @@ public class MenuPrincipal {
             }
         } while (opcion != 0);
     }
- 
-    private void mostrarResultado(Paquete[] datos, int indice) {
-        if (indice == -1) {
-            System.out.println("El paquete buscado NO EXISTE");
-        } else {
-            System.out.println("Paquete Encontrado: " + datos[indice]);
-        }
+
+    private void mostrarResultado(int indice) {
+        System.out.println(indice == -1 ? "El paquete buscado NO EXISTE" : "Paquete Encontrado: " + listaPrueba[indice]);
         System.out.println("Comparaciones realizadas: " + BusquedaPaquetes.getComparaciones());
     }
- 
-    private void mostrarCodigos(Paquete[] datos) {
-        for (int i = 0; i < datos.length; i++) {
-            System.out.print(datos[i].getCodigo() + " ");
+
+    private void mostrarCodigos() {
+        System.out.print("Arreglo: ");
+        for (int i = 0; i < listaPrueba.length; i++) {
+            System.out.print(listaPrueba[i].getCodigo() + " ");
         }
         System.out.println();
     }
-    
-        // ---------- PUNTO 10: COLA DE DESPACHO ----------
+
+    // ---------- PUNTO 10: COLA DE DESPACHO ----------
     public void gestionarDespacho() {
         int opcion;
         do {
