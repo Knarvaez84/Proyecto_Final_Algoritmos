@@ -7,6 +7,7 @@ package pruebas;
 //Importo los paquetes
 import algoritmos.BusquedaPaquetes;
 import algoritmos.OrdenamientoPaquetes;
+import algoritmos.ComparadorBusquedas;
 import estructuras.ListaPaquetes;
 import modelo.Paquete;
 import java.util.Scanner; //Libreria que permite leer el dato que digita el usuario
@@ -25,6 +26,7 @@ public class MenuPrincipal {
     private final Scanner sc = new Scanner(System.in);
     private final ColaDespacho cola = new ColaDespacho();
     private final PilaOperaciones historial = new PilaOperaciones();
+    private final ComparadorBusquedas comparador = new ComparadorBusquedas();
 
     public MenuPrincipal(ListaPaquetes lista, Paquete[] listaPrueba) {
         this.lista = lista;
@@ -165,6 +167,7 @@ public class MenuPrincipal {
     }
 
     // ---------- PUNTO 3 Y 4: BUSQUEDA SECUENCIAL Y BINARIA ----------
+    // ---------- PUNTO 5 Y 6: COMPARACION Y BINARIA RECURSIVA ----------
     public void gestionarBusquedas() {
         int opcion;
         do {
@@ -173,6 +176,8 @@ public class MenuPrincipal {
             System.out.println("2. Busqueda binaria por codigo (requiere arreglo ordenado)");
             System.out.println("3. Ordenar arreglo con metodo de Insercion");
             System.out.println("4. Ordenar arreglo con metodo de Shell sort");
+            System.out.println("2. Busqueda binaria por codigo");
+            System.out.println("3. Comparar busquedas (secuencial, binaria y recursiva)");
             System.out.println("0. Volver");
             opcion = leerEntero("Digite el numero de la accion a realizar: ");
 
@@ -198,6 +203,7 @@ public class MenuPrincipal {
                     mostrarCodigos();
                     System.out.println("Comparaciones del ordenamiento: " + OrdenamientoPaquetes.shellSort(listaPrueba));
                     mostrarCodigos();
+                    comparador.comparar(listaPrueba, leerTexto("Código a comparar: "));
                     break;
                 case 0:
                     break;
